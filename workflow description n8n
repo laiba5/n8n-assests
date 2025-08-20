@@ -1,0 +1,16 @@
+This workflow contains community nodes that are only compatible with the self-hosted version of n8n.
+
+How it works
+1. User Uploads PDF : The workflow accepts a PDF via webhook.
+2. Extract Text : n8n extracts the text content from the PDF.
+3. Summarize with AI : The extracted text is passed to an AI model (Groq) with OpenAI model for summarization.
+4. Generate Audio : The summary text is sent to a TTS (Text-to-Speech) API (Qwen-TTS-Demo), you can use other free alternatives.
+5. Serve Result : The workflow outputs both Summary and Audio File URL (WAV link) which you can attached to your audioPlayer. This allows users to read or listen to the summary instantly.
+
+How to use / Requirements
+1. Import Workflow : Copy/paste the workflow JSON into your n8n instance.
+2. Set Up Input Trigger : If you want users to upload directly you can use webhook or any other trigger.
+3. Configure AI Node : Add your own API key for (Groq / Open AI).
+4. Configure TTS Node : Add credentials for your chosen TTS service.
+5. Run Workflow : Upload a PDF and get back the summary and audio file url.
+6. n8n-smart pdf summarizer & voice generator
